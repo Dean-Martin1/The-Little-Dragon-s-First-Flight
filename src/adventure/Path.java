@@ -1,56 +1,67 @@
-
 package adventure;
 
-// The three paths in Ember's journey
+/**
+ * Represents the three paths in Ember's journey.
+ */
 public enum Path {
 
-    RIVER_GORGE("River Gorge", 16, Item.SILVER_FEATHER, Item.RIVER_PEARL, "I’m a smooth, round treasure made inside a shell. What am I?", "pearl"),
-    CLOUD_RIDGE("Cloud Ridge", 8, Item.WIND_CHARM, Item.TAILWIND_SEED, "I’m moving force that fills a sail and pushes a boat forward. What am I?", "wind"),
-    WHISPERING_FOREST("Whispering Forest", 12, Item.MOONSEED, Item.GLOWCAP, "I’m a tiny insect that glows at night. What am I?", "firefly");
+    RIVER_GORGE("River Gorge", 16, 20, Item.SILVER_FEATHER, Item.RIVER_PEARL),
 
-	private final String label;
+    CLOUD_RIDGE("Cloud Ridge", 8, 30, Item.WIND_CHARM, Item.TAILWIND_SEED),
+
+    WHISPERING_FOREST("Whispering Forest", 12, 40, Item.MOONSEED, Item.GLOWCAP);
+
+    private final String label;
     private final int minutes;
+    private final int difficulty;
     private final Item reward;
     private final Item bonus;
-    private final String clue;
-    private final String answer;
-    
 
-    Path(String label, int minutes, Item reward, Item bonus, String clue, String answer) {
-    	this.label = label;
-    	this.minutes = minutes;
-    	this.reward = reward;
-    	this.bonus = bonus;
-    	this.clue = clue;
-    	this.answer = answer;
+    /**
+     * Creates a path with its target time, difficulty and rewards.
+     */
+    Path(String label, int minutes, int difficulty, Item reward, Item bonus) {
+
+        this.label = label;
+        this.minutes = minutes;
+        this.difficulty = difficulty;
+        this.reward = reward;
+        this.bonus = bonus;
     }
-    
-//    Path myPathy = Path.RIVER_GORGE;
 
+    /**
+     * Returns the target completion time.
+     */
     public int getMinutes() {
         return minutes;
     }
 
+    /**
+     * Returns the reward for completing the path.
+     */
     public Item getReward() {
         return reward;
     }
-    
+
+    /**
+     * Returns the optional bonus item.
+     */
     public Item getBonus() {
         return bonus;
     }
-    
-    public String getRClue() {
-        return clue;
+
+    /**
+     * Calculates the path score using the actual completion time.
+     */
+    public int calculateScore(int actual) {
+        return Math.max(0, 100 + (minutes - actual) * 10 + difficulty);
     }
-    
-    public boolean matchesAnswer(String guess)
-    {
-    	return guess != null && answer.equalsIgnoreCase(guess.trim());
-    }
-    
+
+    /**
+     * Returns the path name.
+     */
     @Override
-    public String toString()
-    {
-    	return label;
+    public String toString() {
+        return label;
     }
 }

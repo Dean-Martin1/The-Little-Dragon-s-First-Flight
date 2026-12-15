@@ -1,59 +1,69 @@
-
 package adventure;
 
-/*
- * GameTimer uses the Singleton design pattern
- *
- * PERFORMANCE
- * Only one shared GameTimer object is created
- * getInstance() returns the existing object
- *
- * This avoids creating unnecessary timer objects
- * The memory saving is small in this game
- *
- * The main advantage is that all game classes
- * can share the same remaining time
- *
- * This code is for a single threaded game
+/**
+ * Manages the remaining time using the Singleton design pattern.
+ * A single timer is shared throughout the game.
+ * This avoids creating unnecessary timer objects and ensures
+ * that all game actions use the same remaining time.
  */
 public final class GameTimer {
 
-    // Create the single timer object
     private static final GameTimer INSTANCE = new GameTimer();
 
     private int minutesLeft = 75;
 
-    // Private constructor
+    /**
+     * Prevents other classes from creating additional timers.
+     */
     private GameTimer() {
     }
 
-    // Return the existing timer
+    /**
+     * Returns the shared timer.
+     */
     public static GameTimer getInstance() {
         return INSTANCE;
     }
 
+    /**
+     * Resets the timer for a new player.
+     */
+    public void reset() {
+        minutesLeft = 75;
+    }
+
+    /**
+     * Returns the remaining game time.
+     */
     public int getMinutesLeft() {
         return minutesLeft;
     }
-    
-    public void reset()
-    {
-    	minutesLeft = 75;
+
+    /**
+     * Restores the remaining time from a saved game.
+     */
+    public void restore(int minutes) {
+
+        if (minutes < 1 || minutes > 75) {
+            throw new IllegalArgumentException("Invalid saved time.");
+        }
+
+        minutesLeft = minutes;
     }
 
-    // Deduct time from the timer
+    /**
+     * Deducts the time spent on a game action.
+     */
     public void spendMinutes(int minutes) {
 
         if (minutes < 0) {
-            throw new IllegalArgumentException("Negative time");
+            throw new IllegalArgumentException("Invalid time cost.");
         }
 
-        if (minutes > minutesLeft) {
-        	minutesLeft = 0;
-        	
-            throw new IllegalStateException("Time is up. Ember loses");
-        }
+        minutesLeft = Math.max(0, minutesLeft - minutes);
 
-        minutesLeft -= minutes;
+        if (minutesLeft == 0) {
+            throw new IllegalStateException("Sunset! The beacon is still dark.");
+        }
     }
 }
