@@ -1,16 +1,29 @@
-
-# Compiled Java output
+# Compiled Java files
 /bin/
 *.class
 
-# Generated application logs
+# Application logs
 /logs/
 *.log
+
+# Derby database
+/EmberScores/
+derby.log
+
+# Automatic game saves
+/EmberAuto/
+
+# Saved game files
+*.sav
+*.dat
+
+# Temporary files
+*.tmp
 
 # Local dependency binaries
 /lib/*.jar
 
-# Local Eclipse workspace metadata
+# Eclipse workspace metadata
 .metadata/
 
 # Operating system files

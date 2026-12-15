@@ -1,60 +1,108 @@
-
 # The Little Dragon's First Flight
 
 ## Project Overview
 
-This is a Java programming and GitHub source control
-assignment developed using Eclipse.
+The Little Dragon's First Flight is a text-based adventure
+game developed using Java and Eclipse.
 
-The project is based on a text adventure game concept
-called The Little Dragon's First Flight.
+The player controls a young dragon named Ember who must
+collect the Moonseed and light the Village Beacon before
+sunset.
 
-Ember is a young dragon who must reach the village
-beacon before sunset.
+Ember has 75 minutes to complete the adventure and can
+carry up to three backpack slots of equipment.
 
-The planned game includes three paths:
+## Game Locations
+
+- Camp
+- River Gorge
 - Cloud Ridge
 - Whispering Forest
-- River Gorge
+- Village Beacon
 
-Ember has 75 minutes and a backpack with 3 item slots.
+## Game Features
 
-## Current Java Implementation
+- Single-player and multiplayer gameplay
+- Random challenges and riddles
+- Backpack and equipment management
+- Bonus items and resupply stops
+- Time management and scoring
+- Multiple game endings
+- Save and load functionality
+- Automatic game saving
+- Player history and leaderboard
 
-The starting program demonstrates four Java access
-modifiers through the GameCharacter and Ember classes.
+## Java Concepts Used
 
-Additional Git feature branches will introduce:
+- Inheritance and abstraction
+- Interfaces and method overriding
+- Method overloading
+- Enumerations and inner classes
+- Singleton and immutable objects
 - Exception handling
-- Log4j2 application logging
-
-The complete adventure game is a proposed design,
-not yet a fully implemented game.
+- Collections and sorting
+- Comparable and Comparator
+- Functional interfaces and lambda expressions
+- ResourceBundle and localization
+- JDBC and Apache Derby
+- Serialization and deserialization
+- Java NIO
+- Multithreading and ExecutorService
+- Log4j2 logging
 
 ## Development Environment
 
-- Java
+- Java 21
 - Eclipse IDE
-- Git and GitHub
+- Apache Derby 10.17.1.0
 - Apache Log4j 2.17.2
+- Git and GitHub
 
-## Running the Project
+## Required Libraries
+
+The following libraries are used in the project.
+
+- log4j-api-2.17.2.jar
+- log4j-core-2.17.2.jar
+- derby-10.17.1.0.jar
+- derbyshared-10.17.1.0.jar
+
+## How to Run
 
 1. Import the project into Eclipse.
-2. Configure a compatible Java JDK.
-3. Add the following JAR files to the lib folder:
-   - log4j-api-2.17.2.jar
-   - log4j-core-2.17.2.jar
-4. Verify the JARs appear on the Java Build Path.
-5. Run AccessModifierDemo.java.
+2. Configure JDK 21.
+3. Add the required JAR files to the resources folder.
+4. Verify the libraries under Java Build Path.
+5. Open the adventure package.
+6. Right-click AdventureDemo.java.
+7. Select Run As > Java Application.
+8. Follow the instructions in the console.
 
-After the logging feature is implemented, the
-application will write to logs/little-dragon.log.
+## Database
 
-The JAR binaries are not stored in this repository.
+Apache Derby stores completed game results and player
+history. The database and required table are created
+automatically when the application starts.
+
+## Saving and Loading
+
+Players can save their progress by entering a full file
+path. Saved games can be restored through the Load Game
+option in the main menu.
+
+## Concurrency Implementation
+
+I used ExecutorService to automatically save game
+progress in the background after completing each path.
+
+This allows the player to continue playing while the
+save file is being written.
+
+A copy of the game progress is created before starting
+the background task to prevent changes during saving.
 
 ## Author
 
 Dean Martin
 
-This assignment was completed individually.
+This project was completed individually.
